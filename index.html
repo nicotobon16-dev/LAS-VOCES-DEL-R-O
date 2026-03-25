@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Voces del Río</title>
+    <style>
+        :root {
+            /* Colores de fondo de la página */
+            --bg-top: #a2d149; /* Verde claro */
+            --bg-bottom: #fbc02d; /* Amarillo ocre */
+            
+            /* Colores del río (limpio a sucio) */
+            --river-color: #7ee8fa; /* Celeste claro por defecto */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Contenedor del Título */
+        .header {
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title-box {
+            background-color: rgba(144, 202, 249, 0.8); /* Azul semi-transparente */
+            padding: 20px 60px;
+            border: 3px solid #333;
+            box-shadow: 8px 8px 0px #333;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 2px 2px #000;
+            text-align: center;
+        }
+
+        /* --- El Río en Zigzag --- */
+        
+        /* Contenedor que sostiene el SVG y el contenido */
+        .river-container {
+            position: relative;
+            width: 100%;
+            height: 3500px; /* Largo total de la página */
+        }
+
+        /* El SVG que dibuja el río */
+        .river-path-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Permite hacer clic a través del río */
+        }
+
+        /* El "cauce" del río con el degradado */
+        .river-path {
+            fill: none;
+            stroke-width: 160; /* Ancho del río */
+            stroke-linecap: round;
+            filter: blur(4px); /* Suaviza los bordes */
+            
+            /* Degradado para la contaminación */
+            stroke: url(#riverGradient);
+        }
+
+        /* --- Bloques de Contenido --- */
+        .content-block {
+            position: absolute;
+            width: 250px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid #333;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            backdrop-filter: blur(5px);
+            z-index: 5;
+        }
+
+        /* Estilos de elementos internos */
+        .placeholder-img { width: 100%; height: 120px; background: #455a64; display: flex; align-items: center; justify-content: center; color: white; border: 1px solid #333;}
+        .placeholder-text { font-size: 0.8rem; line-height: 1.2; color: #111; font-weight: bold; }
+        .placeholder-audio { background: #263238; border-radius: 20px; padding: 5px; display: flex; align-items: center; color: white; font-size: 0.7rem; border: 1px solid #333;}
+        .placeholder-video { width: 100%; height: 100px; background: #1b5e20; display: flex; align-items: center; justify-content: center; color: white; border: 1px solid #333;}
+
+        /* --- Posiciones Zigzag de los Bloques --- */
+        
+        /* Bloque 1 (Izquierda) */
+        #b1 { top: 300px; left: 15%; }
+
+        /* Bloque 2 (Derecha) */
+        #b2 { top: 650px; right: 15%; }
+
+        /* Bloque 3 (Izquierda) */
+        #b3 { top: 1100px; left: 15%; }
+
+        /* Bloque 4 (Derecha) */
+        #b4 { top: 1600px; right: 15%; }
+
+        /* Bloque 5 (Izquierda) */
+        #b5 { top: 2100px; left: 15%; }
+
+        /* Bloque 6 (Derecha) */
+        #b6 { top: 2600px; right: 15%; }
+
+        /* --- Pie de página con basura --- */
+        .footer-trash {
+            height: 500px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            position: absolute;
+            bottom: 0;
+            padding-bottom: 50px;
+            pointer-events: none;
+        }
+
+        .trash-icons { font-size: 5rem; opacity: 0.8; margin-bottom: 30px; }
+        .final-text-container {
+            pointer-events: auto; /* Permite clics aquí */
+            width: 60%;
+            display: flex;
+            justify-content: center;
+        }
+        .final-text-box {
+            background: #3e2723; /* Marrón oscuro */
+            color: white;
+            padding: 20px 40px;
+            text-align: center;
+            border: 3px solid #ccc;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="title-box">Las Voces del Río</div>
+    </div>
+
+    <div class="river-container">
+        
+        <svg class="river-path-svg" viewBox="0 0 1000 3500" preserveAspectRatio="none">
+            
+            <defs>
+                <linearGradient id="riverGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#7ee8fa; stop-opacity:1" /> <stop offset="30%" style="stop-color:#4fc3f7; stop-opacity:1" />
+                    <stop offset="60%" style="stop-color:#795548; stop-opacity:1" /> <stop offset="100%" style="stop-color:#5d4037; stop-opacity:1" /> </linearGradient>
+            </defs>
+            
+            <path class="river-path" d="
+                M 500,0 
+                C 500,200 800,400 800,600
+                C 800,800 200,1000 200,1200
+                C 200,1400 800,1600 800,1800
+                C 800,2000 200,2200 200,2400
+                C 200,2600 500,2800 500,3000
+                L 500,3500
+            " />
+        </svg>
+
+        <div class="content-block left" id="b1">
+            <div class="placeholder-text">TEXTO: El origen del agua clara y la vida silvestre.</div>
+            <div class="placeholder-video">▶ VIDEO</div>
+        </div>
+
+        <div class="content-block right" id="b2">
+            <div class="placeholder-audio">🎤 AUDIO: Relato del Pescador</div>
+            <div class="placeholder-img">IMAGEN</div>
+        </div>
+
+        <div class="content-block left" id="b3">
+            <div class="placeholder-img">IMAGEN</div>
+            <div class="placeholder-text">DATOS: Primeros análisis de sedimentos.</div>
+        </div>
+
+        <div class="content-block right" id="b4">
+            <div class="placeholder-text">TEXTO: Primeras descargas industriales visibles.</div>
+            <div class="placeholder-video">▶ VIDEO</div>
+            <div class="placeholder-audio">🎤 AUDIO</div>
+        </div>
+
+        <div class="content-block left" id="b5">
+            <div class="placeholder-audio">🎤 AUDIO: Experto Ambiental</div>
+            <div class="placeholder-img">IMAGEN</div>
+        </div>
+
+        <div class="content-block right" id="b6">
+            <div class="placeholder-text">TEXTO: El estado actual del ecosistema.</div>
+            <div class="placeholder-video">▶ VIDEO</div>
+        </div>
+
+        <div class="footer-trash">
+            <div class="trash-icons">🧴 👞 🧪 🗑️</div>
+            <div class="final-text-container">
+                <div class="final-text-box">
+                    <h3>CONCLUSIÓN</h3>
+                    <p>El cauce termina, pero las voces siguen pidiendo recuperar la salud del río.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
